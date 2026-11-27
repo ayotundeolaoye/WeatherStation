@@ -4,9 +4,27 @@
              x:Class="WeatherStation.ComparePage"
              Title="Compare">
 
-    <VerticalStackLayout Padding="30" Spacing="20">
-        <Label Text="Compare" Style="{StaticResource Headline}" />
-        <Label Text="Coming soon" HorizontalOptions="Center" />
-    </VerticalStackLayout>
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="15">
+            <Label Text="Compare" Style="{StaticResource Headline}" />
+
+            <!-- Two columns side by side -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
+                <VerticalStackLayout Grid.Column="0" Spacing="10">
+                    <Picker x:Name="FirstPicker"
+                            Title="First place"
+                            SelectedIndexChanged="OnPlaceChanged" />
+                    <Label x:Name="FirstLabel" Text="" FontSize="16" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="10">
+                    <Picker x:Name="SecondPicker"
+                            Title="Second place"
+                            SelectedIndexChanged="OnPlaceChanged" />
+                    <Label x:Name="SecondLabel" Text="" FontSize="16" />
+                </VerticalStackLayout>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
 
 </ContentPage>

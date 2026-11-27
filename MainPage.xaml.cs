@@ -7,19 +7,12 @@ namespace WeatherStation
     {
         private WeatherService _weatherService = new WeatherService();
         private FavouritesService _favouritesService = new FavouritesService();
-        private List<Place> _places = new List<Place>();
+        private List<Place> _places = PlaceList.GetAll();
         private List<string> _favourites = new List<string>();
 
         public MainPage()
         {
             InitializeComponent();
-            // Added the places and their position
-            _places.Add(new Place { Name = "Galway", Latitude = 53.27, Longitude = -9.05 });
-            _places.Add(new Place { Name = "Dublin", Latitude = 53.35, Longitude = -6.26 });
-            _places.Add(new Place { Name = "Athlone", Latitude = 53.42, Longitude = -7.94 });
-            _places.Add(new Place { Name = "Cork", Latitude = 51.90, Longitude = -8.47 });
-            _places.Add(new Place { Name = "London", Latitude = 51.51, Longitude = -0.13 });
-
             // Put each place's name into the dropdown
             foreach (Place place in _places)
             {
@@ -54,7 +47,7 @@ namespace WeatherStation
             // The picked name is at the same position in the list
             Place selectedPlace = _places[PlacePicker.SelectedIndex];
 
-            // Remember this place for next time the app opens
+            // Tells it to Remember this place for next time the app opens
             Preferences.Default.Set("LastPlace", selectedPlace.Name);
 
             UpdateFavouriteButton();
@@ -67,18 +60,10 @@ namespace WeatherStation
             ForecastList.ItemsSource = null;
 
             // Read the units the user picked on the Settings page
-            string tempUnit = Preferences.Default.Get("TempUnit", "celsius");
-            string windUnit = Preferences.Default.Get("WindUnit", "kmh");
+            string tempSymbol = UnitSettings.GetTempSymbol();
+            string windSymbol = UnitSettings.GetWindSymbol();
 
-            string tempSymbol = "°C";
-            if (tempUnit == "fahrenheit")
-                tempSymbol = "°F";
-
-            string windSymbol = "km/h";
-            if (windUnit == "mph")
-                windSymbol = "mph";
-
-            CachedWeather? result = await _weatherService.GetWeatherAsync(selectedPlace, tempUnit, windUnit);
+            CachedWeather? result = await _weatherService.GetWeatherAsync(selectedPlace, UnitSettings.GetTempUnit(), UnitSettings.GetWindUnit());
 
             // Show a message if we got nothing back
             if (result == null || result.Weather == null || result.Weather.current == null)
