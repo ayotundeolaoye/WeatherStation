@@ -106,6 +106,10 @@ namespace WeatherStation
             int? code = weather.current.weather_code;
             ConditionLabel.Text = WeatherCodes.GetIcon(code) + " " + WeatherCodes.GetDescription(code);
 
+            // Animation: make the icon invisible, then fade it in over half a second
+            ConditionLabel.Opacity = 0;
+            await ConditionLabel.FadeToAsync(1, 500);
+
             // Show a message if the forecast part is missing
             if (weather.daily == null
                 || weather.daily.time == null
@@ -124,7 +128,8 @@ namespace WeatherStation
             for (int i = 0; i < weather.daily.time.Count; i++)
             {
                 ForecastDay day = new ForecastDay();
-                day.Date = weather.daily.time[i];
+                // Turn "2026-11-28" into "Sat 28 Nov"
+                day.Date = DateTime.Parse(weather.daily.time[i]).ToString("ddd d MMM");
                 day.Icon = WeatherCodes.GetIcon(weather.daily.weather_code[i]);
                 day.High = "High " + weather.daily.temperature_2m_max[i] + " " + tempSymbol;
                 day.Low = "Low " + weather.daily.temperature_2m_min[i] + " " + tempSymbol;
@@ -135,10 +140,14 @@ namespace WeatherStation
             // Show the rows in the list on screen
             ForecastTitleLabel.Text = "Next 7 days";
             ForecastList.ItemsSource = days;
+
+            // Animation: fade the forecast list in
+            ForecastList.Opacity = 0;
+            await ForecastList.FadeToAsync(1, 500);
         }
 
         // Adds the current place to favourites, or removes it if it's already there
-        private void OnFavouriteClicked(object? sender, EventArgs e)
+        private async void OnFavouriteClicked(object? sender, EventArgs e)
         {
             if (PlacePicker.SelectedIndex == -1)
                 return;
@@ -153,6 +162,10 @@ namespace WeatherStation
             _favouritesService.SaveFavourites(_favourites);
             UpdateFavouriteButton();
             ShowFavourites();
+
+            // Animation: make the button grow a bit, then shrink back (a little "bounce")
+            await FavouriteButton.ScaleToAsync(1.1, 100);
+            await FavouriteButton.ScaleToAsync(1, 100);
         }
 
         // Runs when a place is picked in the favourites dropdown
