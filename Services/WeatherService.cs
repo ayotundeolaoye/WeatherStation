@@ -10,10 +10,10 @@ namespace WeatherStation.Services
 
         // Gets the weather for a place: from the saved file if it's new enough,
         // otherwise from the internet
-        public async Task<CachedWeather?> GetWeatherAsync(Place place)
+        public async Task<CachedWeather?> GetWeatherAsync(Place place, string tempUnit, string windUnit)
         {
-            // Each place gets its own save file, e.g. weather_Galway.json
-            string fileName = Path.Combine(FileSystem.Current.AppDataDirectory, "weather_" + place.Name + ".json");
+            // Each place and set of units gets its own save file, e.g. weather_Galway_celsius_kmh.json
+            string fileName = Path.Combine(FileSystem.Current.AppDataDirectory, "weather_" + place.Name + "_" + tempUnit + "_" + windUnit + ".json");
 
             CachedWeather? saved = LoadFromFile(fileName);
 
@@ -21,7 +21,7 @@ namespace WeatherStation.Services
             if (saved != null && (DateTime.Now - saved.SavedAt).TotalMinutes < 30)
                 return saved;
 
-            WeatherResponse? weather = await DownloadWeatherAsync(place.Latitude, place.Longitude);
+            WeatherResponse? weather = await DownloadWeatherAsync(place.Latitude, place.Longitude, tempUnit, windUnit);
 
             // Download failed, so give back the old saved weather (null if there is none)
             if (weather == null)
@@ -36,9 +36,9 @@ namespace WeatherStation.Services
             return fresh;
         }
 
-        private async Task<WeatherResponse?> DownloadWeatherAsync(double latitude, double longitude)
+        private async Task<WeatherResponse?> DownloadWeatherAsync(double latitude, double longitude, string tempUnit, string windUnit)
         {
-            string url = $"https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current=temperature_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=auto";
+            string url = $"https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current=temperature_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=auto&temperature_unit={tempUnit}&wind_speed_unit={windUnit}";
 
             try
             {

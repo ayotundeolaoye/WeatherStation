@@ -46,7 +46,19 @@ namespace WeatherStation
             ForecastTitleLabel.Text = "";
             ForecastList.ItemsSource = null;
 
-            CachedWeather? result = await _weatherService.GetWeatherAsync(selectedPlace);
+            // Read the units the user picked on the Settings page
+            string tempUnit = Preferences.Default.Get("TempUnit", "celsius");
+            string windUnit = Preferences.Default.Get("WindUnit", "kmh");
+
+            string tempSymbol = "°C";
+            if (tempUnit == "fahrenheit")
+                tempSymbol = "°F";
+
+            string windSymbol = "km/h";
+            if (windUnit == "mph")
+                windSymbol = "mph";
+
+            CachedWeather? result = await _weatherService.GetWeatherAsync(selectedPlace, tempUnit, windUnit);
 
             // Show a message if we got nothing back
             if (result == null || result.Weather == null || result.Weather.current == null)
@@ -60,8 +72,8 @@ namespace WeatherStation
             // Show when this weather was downloaded
             UpdatedLabel.Text = "Updated " + result.SavedAt.ToString("dd/MM HH:mm");
 
-            TemperatureLabel.Text = selectedPlace.Name + ": " + weather.current.temperature_2m + " °C";
-            WindLabel.Text = "Wind: " + weather.current.wind_speed_10m + " km/h";
+            TemperatureLabel.Text = selectedPlace.Name + ": " + weather.current.temperature_2m + " " + tempSymbol;
+            WindLabel.Text = "Wind: " + weather.current.wind_speed_10m + " " + windSymbol;
 
             // Turn the weather code number into an icon and words
             int? code = weather.current.weather_code;
@@ -87,8 +99,8 @@ namespace WeatherStation
                 ForecastDay day = new ForecastDay();
                 day.Date = weather.daily.time[i];
                 day.Icon = WeatherCodes.GetIcon(weather.daily.weather_code[i]);
-                day.High = "High " + weather.daily.temperature_2m_max[i] + " °C";
-                day.Low = "Low " + weather.daily.temperature_2m_min[i] + " °C";
+                day.High = "High " + weather.daily.temperature_2m_max[i] + " " + tempSymbol;
+                day.Low = "Low " + weather.daily.temperature_2m_min[i] + " " + tempSymbol;
                 day.Rain = "Rain " + weather.daily.precipitation_probability_max[i] + "%";
                 days.Add(day);
             }
