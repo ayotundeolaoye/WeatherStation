@@ -38,7 +38,7 @@ namespace WeatherStation.Services
 
         private async Task<WeatherResponse?> DownloadWeatherAsync(double latitude, double longitude, string tempUnit, string windUnit)
         {
-            string url = $"https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current=temperature_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=auto&temperature_unit={tempUnit}&wind_speed_unit={windUnit}";
+            string url = $"https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current=temperature_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code,wind_speed_10m_max&timezone=auto&temperature_unit={tempUnit}&wind_speed_unit={windUnit}";
 
             try
             {

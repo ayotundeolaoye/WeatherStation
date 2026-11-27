@@ -1,12 +1,56 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:WeatherStation.Models"
              x:Class="WeatherStation.PlannerPage"
              Title="Planner">
 
-    <VerticalStackLayout Padding="30" Spacing="20">
-        <Label Text="Planner" Style="{StaticResource Headline}" />
-        <Label Text="Coming soon" HorizontalOptions="Center" />
-    </VerticalStackLayout>
+    <Grid RowDefinitions="Auto,Auto,*" Padding="20" RowSpacing="10">
+
+        <Label Grid.Row="0"
+               Text="Activity Planner"
+               Style="{StaticResource Headline}" />
+
+        <!-- The form for adding a new activity -->
+        <VerticalStackLayout Grid.Row="1" Spacing="8">
+            <Entry x:Name="NameEntry" Placeholder="Activity (e.g. Football)" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <DatePicker Grid.Column="0" x:Name="ActivityDatePicker" />
+                <Picker Grid.Column="1" x:Name="PlacePicker" Title="Place" />
+            </Grid>
+
+            <Entry x:Name="NotesEntry" Placeholder="Notes (optional)" />
+
+            <Button Text="Add activity" Clicked="OnAddClicked" />
+
+            <Label x:Name="MessageLabel" Text="" TextColor="Red" />
+        </VerticalStackLayout>
+
+        <!-- The list of activities -->
+        <CollectionView Grid.Row="2" x:Name="ActivityList">
+            <CollectionView.EmptyView>
+                <Label Text="No activities yet." HorizontalOptions="Center" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:PlannerRow">
+                    <Border Padding="10" Margin="0,5" StrokeShape="RoundRectangle 10">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="10">
+                            <Label Grid.Row="0" Text="{Binding Title}" FontAttributes="Bold" FontSize="16" />
+                            <Label Grid.Row="1" Text="{Binding Details}" />
+                            <Label Grid.Row="2" Text="{Binding Forecast}" />
+                            <Label Grid.Row="3" Text="{Binding Warning}" FontAttributes="Bold" />
+
+                            <VerticalStackLayout Grid.Column="1" Grid.RowSpan="4" Spacing="5">
+                                <Button Text="Done" Clicked="OnDoneClicked" />
+                                <Button Text="Delete" Clicked="OnDeleteClicked" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
 
 </ContentPage>
