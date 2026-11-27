@@ -6,7 +6,9 @@ namespace WeatherStation
     public partial class MainPage : ContentPage
     {
         private WeatherService _weatherService = new WeatherService();
+        private FavouritesService _favouritesService = new FavouritesService();
         private List<Place> _places = new List<Place>();
+        private List<string> _favourites = new List<string>();
 
         public MainPage()
         {
@@ -24,10 +26,23 @@ namespace WeatherStation
                 PlacePicker.Items.Add(place.Name);
             }
 
-            PlacePicker.SelectedIndex = 0;
+            // Load the saved favourites and put them in the favourites dropdown
+            _favourites = _favouritesService.LoadFavourites();
+            ShowFavourites();
+
+            // Open on the place the user looked at last time (Galway the first time).
+            // IndexOf finds where that name is in the dropdown (-1 if it's not there)
+            string lastPlace = Preferences.Default.Get("LastPlace", "Galway");
+            int index = PlacePicker.Items.IndexOf(lastPlace);
+            if (index == -1)
+                index = 0;
+
+            // Changing the dropdown also loads the weather (see OnShowWeather)
+            PlacePicker.SelectedIndex = index;
         }
 
-        private async void OnGetWeatherClicked(object? sender, EventArgs e)
+        // Runs when a place is picked in the dropdown, or Refresh is pressed
+        private async void OnShowWeather(object? sender, EventArgs e)
         {
             // -1 means nothing is picked
             if (PlacePicker.SelectedIndex == -1)
@@ -38,6 +53,11 @@ namespace WeatherStation
 
             // The picked name is at the same position in the list
             Place selectedPlace = _places[PlacePicker.SelectedIndex];
+
+            // Remember this place for next time the app opens
+            Preferences.Default.Set("LastPlace", selectedPlace.Name);
+
+            UpdateFavouriteButton();
 
             TemperatureLabel.Text = "Loading...";
             ConditionLabel.Text = "";
@@ -108,6 +128,61 @@ namespace WeatherStation
             // Show the rows in the list on screen
             ForecastTitleLabel.Text = "Next 7 days";
             ForecastList.ItemsSource = days;
+        }
+
+        // Adds the current place to favourites, or removes it if it's already there
+        private void OnFavouriteClicked(object? sender, EventArgs e)
+        {
+            if (PlacePicker.SelectedIndex == -1)
+                return;
+
+            string name = _places[PlacePicker.SelectedIndex].Name;
+
+            if (_favourites.Contains(name))
+                _favourites.Remove(name);
+            else
+                _favourites.Add(name);
+
+            _favouritesService.SaveFavourites(_favourites);
+            UpdateFavouriteButton();
+            ShowFavourites();
+        }
+
+        // Runs when a place is picked in the favourites dropdown
+        private void OnFavouritePicked(object? sender, EventArgs e)
+        {
+            if (FavouritesPicker.SelectedIndex == -1)
+                return;
+
+            string name = FavouritesPicker.Items[FavouritesPicker.SelectedIndex];
+
+            // Pick the same place in the main dropdown, which loads its weather
+            PlacePicker.SelectedIndex = PlacePicker.Items.IndexOf(name);
+
+            // Clear the favourites dropdown so the same one can be picked again
+            FavouritesPicker.SelectedIndex = -1;
+        }
+
+        // Makes the star button say "Add" or "Remove"
+        private void UpdateFavouriteButton()
+        {
+            string name = _places[PlacePicker.SelectedIndex].Name;
+
+            if (_favourites.Contains(name))
+                FavouriteButton.Text = "★ Remove from favourites";
+            else
+                FavouriteButton.Text = "☆ Add to favourites";
+        }
+
+        // Fills the favourites dropdown with the saved names
+        private void ShowFavourites()
+        {
+            FavouritesPicker.Items.Clear();
+
+            foreach (string name in _favourites)
+            {
+                FavouritesPicker.Items.Add(name);
+            }
         }
     }
 }

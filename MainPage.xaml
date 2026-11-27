@@ -4,7 +4,7 @@
              xmlns:models="clr-namespace:WeatherStation.Models"
              x:Class="WeatherStation.MainPage">
 
-    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*"
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*"
           Padding="30,10"
           RowSpacing="15">
 
@@ -14,42 +14,54 @@
 
         <Picker Grid.Row="1"
                 x:Name="PlacePicker"
-                Title="Choose a place" />
+                Title="Choose a place"
+                SelectedIndexChanged="OnShowWeather" />
 
-        <Button Grid.Row="2"
-                x:Name="GetWeatherBtn"
-                Text="Get weather"
-                Clicked="OnGetWeatherClicked" />
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Grid.Column="0"
+                    x:Name="FavouriteButton"
+                    Text="☆ Add to favourites"
+                    Clicked="OnFavouriteClicked" />
 
-        <Label Grid.Row="3"
-               x:Name="TemperatureLabel"
-               Text="Press the button to get the weather"
-               Style="{StaticResource SubHeadline}" />
+            <Button Grid.Column="1"
+                    Text="Refresh"
+                    Clicked="OnShowWeather" />
+        </Grid>
+
+        <Picker Grid.Row="3"
+                x:Name="FavouritesPicker"
+                Title="Go to a favourite"
+                SelectedIndexChanged="OnFavouritePicked" />
 
         <Label Grid.Row="4"
+               x:Name="TemperatureLabel"
+               Text=""
+               Style="{StaticResource SubHeadline}" />
+
+        <Label Grid.Row="5"
                x:Name="ConditionLabel"
                Text=""
                FontSize="22"
                HorizontalOptions="Center" />
 
-        <Label Grid.Row="5"
+        <Label Grid.Row="6"
                x:Name="WindLabel"
                Text=""
                HorizontalOptions="Center" />
 
-        <Label Grid.Row="6"
+        <Label Grid.Row="7"
                x:Name="UpdatedLabel"
                Text=""
                FontSize="12"
                TextColor="Gray"
                HorizontalOptions="Center" />
 
-        <Label Grid.Row="7"
+        <Label Grid.Row="8"
                x:Name="ForecastTitleLabel"
                Text=""
                FontAttributes="Bold" />
 
-        <CollectionView Grid.Row="8" x:Name="ForecastList">
+        <CollectionView Grid.Row="9" x:Name="ForecastList">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:ForecastDay">
                     <Grid ColumnDefinitions="*,*,*,*,*" Padding="5,8">
