@@ -34,6 +34,28 @@ namespace WeatherStation
             PlacePicker.SelectedIndex = index;
         }
 
+        // Runs every time this page comes on screen
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+            ShowHeaderImage();
+        }
+
+        // Shows the user's photo at the top, or hides it if there isn't one
+        private void ShowHeaderImage()
+        {
+            string? path = CustomImageService.GetImagePath();
+
+            if (path == null)
+            {
+                HeaderImage.IsVisible = false;
+                return;
+            }
+
+            HeaderImage.Source = ImageSource.FromFile(path);
+            HeaderImage.IsVisible = true;
+        }
+
         // Runs when a place is picked in the dropdown, or Refresh is pressed
         private async void OnShowWeather(object? sender, EventArgs e)
         {

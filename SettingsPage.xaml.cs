@@ -1,3 +1,5 @@
+using WeatherStation.Services;
+
 namespace WeatherStation
 {
     public partial class SettingsPage : ContentPage
@@ -34,6 +36,37 @@ namespace WeatherStation
                 ThemePicker.SelectedIndex = 2;
             else
                 ThemePicker.SelectedIndex = 0;
+
+            ShowPhotoPreview();
+        }
+
+        private async void OnChoosePhotoClicked(object? sender, EventArgs e)
+        {
+            bool picked = await CustomImageService.PickImageAsync();
+
+            if (picked)
+                ShowPhotoPreview();
+        }
+
+        private void OnRemovePhotoClicked(object? sender, EventArgs e)
+        {
+            CustomImageService.RemoveImage();
+            ShowPhotoPreview();
+        }
+
+        // Shows the saved photo, or hides the picture if there isn't one
+        private void ShowPhotoPreview()
+        {
+            string? path = CustomImageService.GetImagePath();
+
+            if (path == null)
+            {
+                PhotoPreview.IsVisible = false;
+                return;
+            }
+
+            PhotoPreview.Source = ImageSource.FromFile(path);
+            PhotoPreview.IsVisible = true;
         }
 
         private void OnTempChanged(object? sender, EventArgs e)

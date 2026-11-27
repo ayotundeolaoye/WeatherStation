@@ -8,9 +8,16 @@
           Padding="30,10"
           RowSpacing="15">
 
-        <Label Grid.Row="0"
-               Text="Weather Station"
-               Style="{StaticResource Headline}" />
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <!-- The user's own photo (chosen on the Settings page) -->
+            <Image x:Name="HeaderImage"
+                   HeightRequest="120"
+                   Aspect="AspectFill"
+                   IsVisible="False" />
+
+            <Label Text="Weather Station"
+                   Style="{StaticResource Headline}" />
+        </VerticalStackLayout>
 
         <Picker Grid.Row="1"
                 x:Name="PlacePicker"
