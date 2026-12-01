@@ -5,14 +5,10 @@
              x:Class="WeatherStation.PlannerPage"
              Title="Planner">
 
-    <Grid RowDefinitions="Auto,Auto,*" Padding="20" RowSpacing="10">
-
-        <Label Grid.Row="0"
-               Text="Activity Planner"
-               Style="{StaticResource Headline}" />
+    <Grid RowDefinitions="Auto,*" Padding="20" RowSpacing="10">
 
         <!-- The form for adding a new activity -->
-        <VerticalStackLayout Grid.Row="1" Spacing="8">
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
             <Entry x:Name="NameEntry" Placeholder="Activity (e.g. Football)" />
 
             <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
@@ -28,7 +24,7 @@
         </VerticalStackLayout>
 
         <!-- The list of activities -->
-        <CollectionView Grid.Row="2" x:Name="ActivityList">
+        <CollectionView Grid.Row="1" x:Name="ActivityList">
             <CollectionView.EmptyView>
                 <Label Text="No activities yet." HorizontalOptions="Center" />
             </CollectionView.EmptyView>

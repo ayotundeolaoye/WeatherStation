@@ -24,6 +24,14 @@ namespace WeatherStation
             SecondPicker.SelectedIndex = 1;
         }
 
+        // Runs every time this page comes on screen.
+        // Reloads both sides, in case the units were changed in Settings
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+            OnPlaceChanged(this, EventArgs.Empty);
+        }
+
         // Runs when either dropdown changes
         private async void OnPlaceChanged(object? sender, EventArgs e)
         {

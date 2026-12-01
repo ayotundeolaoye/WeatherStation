@@ -6,8 +6,6 @@
 
     <ScrollView>
         <VerticalStackLayout Padding="30" Spacing="15">
-            <Label Text="Settings" Style="{StaticResource Headline}" />
-
             <Label Text="Temperature" FontAttributes="Bold" />
             <Picker x:Name="TempPicker" SelectedIndexChanged="OnTempChanged" />
 

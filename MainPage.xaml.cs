@@ -39,6 +39,10 @@ namespace WeatherStation
         {
             base.OnAppearing();
             ShowHeaderImage();
+
+            // Reload the weather too, in case the units were changed in Settings
+            // (this runs the same method as the Refresh button)
+            OnShowWeather(this, EventArgs.Empty);
         }
 
         // Shows the user's photo at the top, or hides it if there isn't one

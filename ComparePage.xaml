@@ -6,8 +6,6 @@
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="15">
-            <Label Text="Compare" Style="{StaticResource Headline}" />
-
             <!-- Two columns side by side -->
             <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
                 <VerticalStackLayout Grid.Column="0" Spacing="10">
