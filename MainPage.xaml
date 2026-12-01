@@ -4,8 +4,8 @@
              xmlns:models="clr-namespace:WeatherStation.Models"
              x:Class="WeatherStation.MainPage">
 
-    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*"
-          Padding="30,10"
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*"
+          Padding="20,10"
           RowSpacing="15">
 
         <VerticalStackLayout Grid.Row="0" Spacing="10">
@@ -40,44 +40,51 @@
                 Title="Go to a favourite"
                 SelectedIndexChanged="OnFavouritePicked" />
 
-        <Label Grid.Row="4"
-               x:Name="TemperatureLabel"
-               Text=""
-               Style="{StaticResource SubHeadline}" />
+        <!-- The current weather, all in one card -->
+        <Border Grid.Row="4" Style="{StaticResource Card}">
+            <VerticalStackLayout Spacing="5">
+                <Label x:Name="TemperatureLabel"
+                       Text=""
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+
+                <Label x:Name="ConditionLabel"
+                       Text=""
+                       FontSize="22"
+                       HorizontalOptions="Center" />
+
+                <Label x:Name="WindLabel"
+                       Text=""
+                       HorizontalOptions="Center" />
+
+                <Label x:Name="UpdatedLabel"
+                       Text=""
+                       FontSize="12"
+                       TextColor="Gray"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Border>
 
         <Label Grid.Row="5"
-               x:Name="ConditionLabel"
-               Text=""
-               FontSize="22"
-               HorizontalOptions="Center" />
-
-        <Label Grid.Row="6"
-               x:Name="WindLabel"
-               Text=""
-               HorizontalOptions="Center" />
-
-        <Label Grid.Row="7"
-               x:Name="UpdatedLabel"
-               Text=""
-               FontSize="12"
-               TextColor="Gray"
-               HorizontalOptions="Center" />
-
-        <Label Grid.Row="8"
                x:Name="ForecastTitleLabel"
                Text=""
+               FontSize="18"
                FontAttributes="Bold" />
 
-        <CollectionView Grid.Row="9" x:Name="ForecastList">
+        <CollectionView Grid.Row="6" x:Name="ForecastList">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:ForecastDay">
-                    <Grid ColumnDefinitions="*,*,*,*,*" Padding="5,8">
-                        <Label Grid.Column="0" Text="{Binding Date}" FontAttributes="Bold" />
-                        <Label Grid.Column="1" Text="{Binding Icon}" FontSize="20" />
-                        <Label Grid.Column="2" Text="{Binding High}" />
-                        <Label Grid.Column="3" Text="{Binding Low}" />
-                        <Label Grid.Column="4" Text="{Binding Rain}" />
-                    </Grid>
+                    <!-- Each day is its own small card -->
+                    <Border Style="{StaticResource Card}" Margin="0,4" Padding="10">
+                        <Grid ColumnDefinitions="*,Auto,*,*,*" ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="{Binding Date}" FontAttributes="Bold" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding Icon}" FontSize="22" VerticalOptions="Center" />
+                            <Label Grid.Column="2" Text="{Binding High}" VerticalOptions="Center" />
+                            <Label Grid.Column="3" Text="{Binding Low}" VerticalOptions="Center" />
+                            <Label Grid.Column="4" Text="{Binding Rain}" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>

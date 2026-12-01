@@ -35,7 +35,7 @@
 
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:PlannerRow">
-                    <Border Padding="10" Margin="0,5" StrokeShape="RoundRectangle 10">
+                    <Border Style="{StaticResource Card}" Margin="0,5">
                         <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="10">
                             <Label Grid.Row="0" Text="{Binding Title}" FontAttributes="Bold" FontSize="16" />
                             <Label Grid.Row="1" Text="{Binding Details}" />
