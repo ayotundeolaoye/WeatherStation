@@ -86,7 +86,14 @@ namespace WeatherStation
             string tempSymbol = UnitSettings.GetTempSymbol();
             string windSymbol = UnitSettings.GetWindSymbol();
 
+            // Show the spinner while we wait for the weather, then hide it
+            LoadingSpinner.IsVisible = true;
+            LoadingSpinner.IsRunning = true;
+
             CachedWeather? result = await _weatherService.GetWeatherAsync(selectedPlace, UnitSettings.GetTempUnit(), UnitSettings.GetWindUnit());
+
+            LoadingSpinner.IsRunning = false;
+            LoadingSpinner.IsVisible = false;
 
             // Show a message if we got nothing back
             if (result == null || result.Weather == null || result.Weather.current == null)
@@ -101,11 +108,16 @@ namespace WeatherStation
             UpdatedLabel.Text = "Updated " + result.SavedAt.ToString("dd/MM HH:mm");
 
             TemperatureLabel.Text = selectedPlace.Name + ": " + weather.current.temperature_2m + " " + tempSymbol;
-            WindLabel.Text = "Wind: " + weather.current.wind_speed_10m + " " + windSymbol;
+            WindLabel.Text = "Wind: " + weather.current.wind_speed_10m + " " + windSymbol
+                + "\nFeels like " + weather.current.apparent_temperature + " " + tempSymbol
+                + "   Humidity " + weather.current.relative_humidity_2m + "%";
 
             // Turn the weather code number into an icon and words
             int? code = weather.current.weather_code;
             ConditionLabel.Text = WeatherCodes.GetIcon(code) + " " + WeatherCodes.GetDescription(code);
+
+            // Colour the card to match the weather
+            CurrentCard.BackgroundColor = WeatherCodes.GetCardColour(code);
 
             // Animation: make the icon invisible, then fade it in over half a second
             ConditionLabel.Opacity = 0;

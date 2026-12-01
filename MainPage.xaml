@@ -41,8 +41,13 @@
                 SelectedIndexChanged="OnFavouritePicked" />
 
         <!-- The current weather, all in one card -->
-        <Border Grid.Row="4" Style="{StaticResource Card}">
+        <Border Grid.Row="4" x:Name="CurrentCard" Style="{StaticResource Card}">
             <VerticalStackLayout Spacing="5">
+                <!-- Spinning circle shown while the weather loads -->
+                <ActivityIndicator x:Name="LoadingSpinner"
+                                   IsRunning="False"
+                                   IsVisible="False" />
+
                 <Label x:Name="TemperatureLabel"
                        Text=""
                        FontSize="28"
@@ -56,7 +61,8 @@
 
                 <Label x:Name="WindLabel"
                        Text=""
-                       HorizontalOptions="Center" />
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center" />
 
                 <Label x:Name="UpdatedLabel"
                        Text=""

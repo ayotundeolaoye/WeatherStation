@@ -86,6 +86,11 @@ namespace WeatherStation
             if (activity == null)
                 return;
 
+            // Ask first. sure is true if they press "Yes", false if "No"
+            bool sure = await DisplayAlertAsync("Delete activity", "Delete " + activity.Name + "?", "Yes", "No");
+            if (!sure)
+                return;
+
             _activities.Remove(activity);
 
             _activityService.SaveActivities(_activities);
@@ -119,8 +124,12 @@ namespace WeatherStation
                 row.Activity = activity;
 
                 row.Title = activity.Name;
+                // Finished activities get a tick and go half see-through
                 if (activity.IsDone)
+                {
                     row.Title = "✅ " + activity.Name;
+                    row.RowOpacity = 0.5;
+                }
 
                 // e.g. "Sat 28 Nov · Galway"
                 row.Details = activity.Date.ToString("ddd dd MMM") + " · " + activity.PlaceName;

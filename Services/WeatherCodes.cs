@@ -20,6 +20,20 @@ namespace WeatherStation.Services
             return "Unknown";
         }
 
+        // A see-through colour for the weather card, so it matches the weather
+        public static Color GetCardColour(int? code)
+        {
+            if (code == 0 || code == 1) return Color.FromArgb("#55FFC107");   // sunny: yellow
+            if (code == 2) return Color.FromArgb("#5590CAF9");                // partly cloudy: light blue
+            if (code >= 51 && code <= 67) return Color.FromArgb("#552196F3"); // rain: blue
+            if (code >= 71 && code <= 77) return Color.FromArgb("#55B3E5FC"); // snow: icy blue
+            if (code == 80 || code == 81 || code == 82) return Color.FromArgb("#552196F3");
+            if (code == 85 || code == 86) return Color.FromArgb("#55B3E5FC");
+            if (code >= 95) return Color.FromArgb("#557E57C2");               // storm: purple
+
+            return Color.FromArgb("#559E9E9E");                               // cloudy, fog, unknown: grey
+        }
+
         public static string GetIcon(int? code)
         {
             if (code == 0 || code == 1) return "☀️";
