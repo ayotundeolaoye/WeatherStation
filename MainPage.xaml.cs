@@ -78,6 +78,7 @@ namespace WeatherStation
             ConditionLabel.Text = "";
             WindLabel.Text = "";
             UpdatedLabel.Text = "";
+            BestDayLabel.Text = "";
             ForecastTitleLabel.Text = "";
             ForecastList.ItemsSource = null;
 
@@ -136,6 +137,18 @@ namespace WeatherStation
                 day.Rain = "Rain " + weather.daily.precipitation_probability_max[i] + "%";
                 days.Add(day);
             }
+
+            // Find the best day: the one with the lowest chance of rain.
+            // Start by guessing day 0, then check every other day
+            int bestDay = 0;
+            for (int i = 1; i < days.Count; i++)
+            {
+                if (weather.daily.precipitation_probability_max[i] < weather.daily.precipitation_probability_max[bestDay])
+                    bestDay = i;
+            }
+
+            if (days.Count > 0)
+                BestDayLabel.Text = "🌟 Best day this week: " + days[bestDay].Date + " (" + weather.daily.precipitation_probability_max[bestDay] + "% rain)";
 
             // Show the rows in the list on screen
             ForecastTitleLabel.Text = "Next 7 days";

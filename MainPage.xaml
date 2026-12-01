@@ -4,7 +4,7 @@
              xmlns:models="clr-namespace:WeatherStation.Models"
              x:Class="WeatherStation.MainPage">
 
-    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*"
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,*"
           Padding="20,10"
           RowSpacing="15">
 
@@ -67,12 +67,18 @@
         </Border>
 
         <Label Grid.Row="5"
+               x:Name="BestDayLabel"
+               Text=""
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Label Grid.Row="6"
                x:Name="ForecastTitleLabel"
                Text=""
                FontSize="18"
                FontAttributes="Bold" />
 
-        <CollectionView Grid.Row="6" x:Name="ForecastList">
+        <CollectionView Grid.Row="7" x:Name="ForecastList">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:ForecastDay">
                     <!-- Each day is its own small card -->
